@@ -1,6 +1,6 @@
 # MATERIA — The Art of Surface
 
-[English](README.en.md)
+[English](README.en.md) · [Demonstração pública](https://viniciuslgreco.github.io/materia/)
 
 ![Prólogo da Câmara de Incidência com a escultura em vidro](docs/media/prologo.webp)
 
@@ -44,5 +44,3 @@ Para repetir a homologação em subdiretório, use `npx playwright install firef
 [Design System](DESIGN.md) · [Arquitetura](ARCHITECTURE.md) · [Storyboard](STORYBOARD.md) · [Estudo de caso](docs/CASE-STUDY.md) · [Acessibilidade](docs/ACCESSIBILITY.md) · [Preparação para GitHub Pages](docs/PUBLISHING.md)
 
 Versão **1.0.0**, sob [licença MIT](LICENSE).
-
-

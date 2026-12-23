@@ -1,6 +1,6 @@
 # MATERIA — The Art of Surface
 
-[Português](README.md)
+[Português](README.md) · [Live exhibition](https://viniciuslgreco.github.io/materia/)
 
 ![Câmara de Incidência opening with the glass sculpture](docs/media/prologo.webp)
 
@@ -39,5 +39,3 @@ For the subdirectory release check, run `npx playwright install firefox webkit`,
 [Design system](DESIGN.md) · [Architecture](ARCHITECTURE.md) · [Storyboard](STORYBOARD.md) · [Case study](docs/CASE-STUDY.md) · [Accessibility](docs/ACCESSIBILITY.md) · [GitHub Pages preparation](docs/PUBLISHING.md)
 
 Version **1.0.0**, released under the [MIT License](LICENSE).
-
-
