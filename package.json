@@ -1,0 +1,29 @@
+{
+  "dependencies": {
+    "three": "0.188.0"
+  },
+  "private": true,
+  "scripts": {
+    "build": "astro build",
+    "check": "tsc --noEmit",
+    "dev": "astro dev",
+    "preview": "astro preview",
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "node tests/browser.mjs",
+    "test:story": "node tests/story.mjs",
+    "build:pages": "astro build --base /materia",
+    "test:release": "node tests/release.mjs"
+  },
+  "type": "module",
+  "devDependencies": {
+    "@types/three": "0.188.0",
+    "playwright": "1.66.1",
+    "typescript": "7.1.2",
+    "astro": "7.5.3"
+  },
+  "name": "materia",
+  "version": "1.0.0",
+  "engines": {
+    "node": ">=22.23.4"
+  }
+}

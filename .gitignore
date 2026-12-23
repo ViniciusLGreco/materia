@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.astro/
+evidence/
+entrega/
+playwright-report/
+test-results/
+.env
+.env.*
+!.env.example
+*.log
+

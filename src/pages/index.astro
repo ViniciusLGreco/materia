@@ -1,0 +1,121 @@
+---
+import { labels } from '../chapters'
+import '../editorial.css'
+
+const chapters = [
+  { study: 'A luz atravessa a superfície', text: 'A faixa clara passa por trás da fita. Vista através da dobra, parece deslocada. Mova a luz para separar esse desvio do reflexo que percorre a superfície.', alt: 'Fita de vidro com abertura irregular. As faixas claras do fundo mudam de posição ao atravessar o vidro.' },
+  { study: 'A superfície devolve a luz', text: 'A mesma abertura reaparece cercada de metal. No polido, o reflexo tem bordas nítidas. Aumente a rugosidade para espalhá-lo pela face satinada.', alt: 'Fita de metal satinado com reflexos quentes e frios ao longo da dobra.' },
+  { study: 'A sombra revela a imperfeição', text: 'As facetas se distinguem pelo contraste com as vizinhas. Passe a luz de um lado ao outro e observe quais arestas emergem e quais voltam à sombra.', alt: 'Fita escura de obsidiana com facetas iluminadas junto às arestas.' },
+  { study: 'A forma deixa de ser permanente', text: 'Até aqui, a luz mudou o modo de ler a fita. Agora a dobra também se move. Trace a borda da abertura enquanto torce a forma e restaure para rever o contorno original.', alt: 'Fita âmbar torcida com superfície contínua e um brilho sobre a dobra.' },
+]
+const socialImage = new URL(import.meta.env.BASE_URL.replace(/\/$/,'') + '/social.png', Astro.site ?? Astro.url)
+const number = (i: number) => String(i + 1).padStart(2, '0')
+---
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <meta name="theme-color" content="#141210"/>
+  <meta name="description" content="Uma escultura procedural em quatro estudos de superfície e luz."/>
+  <meta property="og:title" content="MATERIA — Câmara de Incidência"/>
+  <meta property="og:description" content="Uma escultura procedural em quatro estudos de superfície e luz."/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:image" content={socialImage.href}/>
+  <meta property="og:image:alt" content="Escultura de vidro de MATERIA com abertura assimétrica e uma faixa de luz refratada."/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <link rel="icon" href="./materia-mark.svg" type="image/svg+xml"/>
+  <noscript><style>
+    .exhibition .specimen { display: none; }
+    .exhibition.exhibition { grid-template-areas: 'intro intro' 'chapters chapters' 'details details'; }
+    @media (max-width: 840px) { .exhibition.exhibition { grid-template-areas: 'intro' 'chapters' 'details'; } }
+  </style></noscript>
+  <title>MATERIA — Câmara de Incidência</title>
+</head>
+<body>
+<a class="skip" href="#exposicao">Ir para a exposição</a>
+<header class="mast wrap" id="inicio">
+  <a class="identity" href="#inicio" aria-label="Materia, início">
+    <img src="./materia-mark.svg" width="38" height="38" alt=""/>
+    <span>MATERIA</span>
+  </a>
+  <span class="edition">The Art of Surface</span>
+</header>
+<main class="wrap">
+  <section id="exposicao" class="exhibition" aria-label="Exposição interativa" tabindex="-1">
+    <div class="intro" id="prologo">
+    <p class="overline">Prólogo · Estudos de superfície</p>
+    <h1>Câmara de <em>Incidência</em></h1>
+    <p class="lead">Uma fita se fecha sobre uma abertura irregular. Acompanhe esse contorno em quatro materiais e observe o que muda quando a luz atravessa, retorna e encontra uma dobra.</p>
+      <button id="start" class="primary" type="button" hidden>Explorar em 3D</button>
+    </div>
+    <nav id="materiais" class="chapter-list" aria-label="Materiais">
+      {labels.map((label, i) => (
+        <a href={`#${label.toLowerCase()}`} aria-label={label}><span class="index" aria-hidden="true">{number(i)}</span><span>{label}</span></a>
+      ))}
+    </nav>
+
+    <figure class="specimen">
+      <div id="stage" class="stage">
+        <img id="poster" src="./posters/glass.webp" srcset="./posters/glass-480.webp 480w, ./posters/glass.webp 960w" sizes="(max-width: 840px) calc(100vw - 2rem), 60vw" alt={chapters[0].alt} width="960" height="747" fetchpriority="high"/>
+        <canvas hidden aria-hidden="true"></canvas>
+      </div>
+      <figcaption><span id="specimen-label">01 / Glass</span><span>Escultura procedural</span></figcaption>
+    </figure>
+
+    <div class="reading">
+      <p id="chapter-announcement" class="sr-only" aria-live="polite"></p>
+      <div id="actions" hidden>
+        <fieldset id="live" hidden>
+          <legend class="sr-only">Ajustes da escultura</legend>
+          <div class="adjust-heading"><label for="adjust" id="adjust-label">Ajuste</label><span id="adjust-value" aria-hidden="true"></span></div>
+          <div class="range">
+            <button id="less" type="button" aria-label="Reduzir ajuste">−</button>
+            <input id="adjust" type="range" min="0" max="100"/>
+            <button id="more" type="button" aria-label="Aumentar ajuste">+</button>
+          </div>
+          <div class="tools">
+            <button id="reset" class="text-action" type="button">Restaurar ajuste</button>
+            <div class="quality">
+              <label for="quality">Qualidade</label>
+              <select id="quality"><option value="auto">Automática</option><option value="full">Completa</option><option value="light">Leve</option></select>
+            </div>
+          </div>
+          <button id="stop" class="text-action" type="button">Usar vista estática</button>
+        </fieldset>
+        <p id="status" role="status">Vista estática</p>
+      </div>
+      {labels.map((label,i) => (
+        <article id={label.toLowerCase()} data-poster-alt={chapters[i].alt}>
+          <p class="overline">{chapters[i].study}</p>
+          <h2 tabindex="-1">{label}</h2>
+          <p class="description">{chapters[i].text}</p>
+          <noscript>
+            <img class="chapter-still" src={`./posters/${label.toLowerCase()}.webp`} srcset={`./posters/${label.toLowerCase()}-480.webp 480w, ./posters/${label.toLowerCase()}.webp 960w`} sizes="(max-width: 840px) calc(100vw - 2rem), 45vw" alt={chapters[i].alt} width="960" height="747" loading="lazy"/>
+          </noscript>
+        <a class="chapter-next" data-journey href={i === 3 ? '#epilogo' : `#${labels[i+1].toLowerCase()}`}>
+            {i === 3 ? 'Ler o epílogo' : `Continuar em ${labels[i+1]}`} <span aria-hidden="true">→</span>
+          </a>
+        </article>
+      ))}
+
+      <section id="epilogo" class="epilogue" aria-labelledby="epilogue-title">
+        <p class="overline">Epílogo</p>
+        <h2 id="epilogue-title" tabindex="-1">A abertura permanece</h2>
+        <p class="description">A fita volta ao contorno inicial. Reveja Glass e procure a mesma abertura antes de seguir o reflexo. É por ela que as quatro superfícies voltam a se encontrar.</p>
+        <a class="chapter-next" data-journey href="#glass">Revisitar Glass <span aria-hidden="true">↗</span></a>
+      </section>
+
+    </div>
+  </section>
+</main>
+<footer class="wrap colophon"><span>Materia · Câmara de Incidência</span><a href="#inicio">Voltar ao início <span aria-hidden="true">↑</span></a></footer>
+<script src="../lab.ts"></script>
+</body>
+</html>
+
+
+
+
+
+

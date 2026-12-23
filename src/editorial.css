@@ -1,0 +1,166 @@
+@layer reset, theme, composition, interaction;
+
+@layer reset {
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; }
+  img { display: block; max-inline-size: 100%; }
+  a { color: inherit; }
+  button, select, input { font: inherit; }
+}
+@layer theme {
+  :root {
+    color-scheme: dark;
+    --ground: #141210;
+    --chamber: #1a1616;
+    --surface: #241e1b;
+    --ivory: #f0e6d8;
+    --muted: #bdb0a3;
+    --copper: #dca383;
+    --focus: #ffd4ae;
+    --line: #514338;
+    --control: #8f7665;
+    --serif: 'Georgia', 'Times New Roman', serif;
+    --sans: system-ui, sans-serif;
+    --mono: 'Consolas', ui-monospace, monospace;
+    --step: clamp(1rem, 3.5vw, 3.75rem);
+    --fast: 140ms;
+    --cut: 240ms;
+    --ease: cubic-bezier(.2, .7, .25, 1);
+    background: var(--ground);
+    color: var(--ivory);
+    font: 1rem/1.6 var(--sans);
+  }
+}
+@layer composition {
+  .wrap { margin-inline: auto; max-inline-size: 101rem; padding-inline: var(--step); }
+  .mast {
+    display: flex; align-items: center; justify-content: space-between; gap: .75rem;
+    min-block-size: 4.65rem; position: relative;
+  }
+  .mast::after { content: ''; position: absolute; inset: auto var(--step) 0; border-bottom: 1px solid var(--line); }
+  .identity { display: inline-flex; align-items: center; gap: .65rem; min-block-size: 44px; text-decoration: none; }
+  .identity span { font: 1.1rem/1 var(--serif); letter-spacing: .19em; }
+  .edition, .overline, .index, figcaption, .colophon {
+    font: .75rem/1.45 var(--mono); letter-spacing: .1em; text-transform: uppercase;
+  }
+  .edition, .colophon, figcaption { color: var(--muted); }
+  .intro { grid-area: intro; align-self: center; padding-block: clamp(1.75rem, 4vw, 3.7rem); }
+  .intro .overline { margin: 0 0 .6rem; }
+  .overline, .index { color: var(--copper); }
+  h1, h2 { font: 400 1em/1 var(--serif); margin: 0; }
+  h1 { font-size: clamp(3.25rem, 6.6vw, 7.75rem); letter-spacing: -.065em; }
+  h1 em { display: block; color: var(--copper); font-weight: 400; }
+  .lead { color: var(--muted); max-inline-size: 39ch; margin: 1.25rem 0 0; }
+  .exhibition {
+    display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.6fr);
+    grid-template-areas: 'intro scene' 'chapters chapters' 'details details'; gap: clamp(1rem, 2vw, 2rem) clamp(1.4rem, 4vw, 4.6rem);
+    padding-block-start: clamp(1rem, 2.5vw, 2.65rem);
+  }
+  .chapter-list {
+    grid-area: chapters; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-block: 1px solid var(--line); 
+  }
+  .chapter-list a {
+    display: flex; align-items: baseline; justify-content: center; gap: clamp(.3rem, 1vw, 1rem);
+    padding: .65rem .2rem .72rem; min-block-size: 54px;
+    border-block-end: 2px solid transparent;
+    text-decoration: none; font: 400 clamp(1rem, 2vw, 1.55rem)/1.25 var(--serif);
+  }
+  .chapter-list a + a { border-inline-start: 1px solid var(--line); }
+  .chapter-list a[aria-current] { border-block-end-color: var(--copper); background: var(--surface); }
+  .chapter-list a[aria-current] span:last-child { text-decoration: underline; text-underline-offset: .22em; }
+  .specimen { grid-area: scene; margin: 0; min-inline-size: 0; }
+  .stage {
+    position: relative; aspect-ratio: 9 / 7; overflow: hidden;
+    background: var(--chamber); border: 1px solid var(--line); isolation: isolate;
+  }
+  .stage img, .stage canvas { position: absolute; width: 100%; height: 100%; inset: 0; object-fit: contain; display: block; }
+  figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .35rem .75rem; padding-block: .65rem; }
+  .reading { grid-area: details; display: grid; align-items: start; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1.5rem 4rem; min-inline-size: 0; }
+  article { scroll-margin-block-start: 1rem; padding-block-start: .3rem; }
+  article .overline { margin: 0 0 .65rem; }
+  h2 { font-size: clamp(2.75rem, 5.2vw, 5.4rem); letter-spacing: -.055em; }
+  .description { color: var(--muted); max-inline-size: 42ch; margin: .9rem 0 0; }
+  .chapter-still { width: 100%; height: auto; border: 1px solid var(--line); }
+  noscript .chapter-still { margin-block-start: 1rem; }
+  .colophon {
+    margin-block: clamp(2.6rem, 6vw, 6rem) 1rem;
+    display: flex; justify-content: space-between; align-items: center; gap: 1rem; position: relative;
+  }
+  .colophon::before { content: ''; position: absolute; inset: 0 var(--step) auto; border-top: 1px solid var(--line); }
+  .colophon a { display: inline-flex; align-items: center; gap: .45rem; min-block-size: 44px; text-underline-offset: .3em; }
+  @media (max-width: 840px) {
+    .exhibition { grid-template-columns: minmax(0,1fr); grid-template-areas: 'intro' 'chapters' 'scene' 'details'; gap: 1rem; padding-block-start: 0; }
+    .reading { grid-template-columns: minmax(0,1fr); }
+  }
+  @media (max-width: 450px) {
+    h1 em { display: block; }
+    .edition { letter-spacing: .025em; font-size: .68rem; }
+    .chapter-list .index { font-size: .65rem; }
+    .chapter-list a { flex-direction: column; align-items: center; justify-content: center; gap: .14rem; padding-block: .48rem; }
+  }
+}
+@layer interaction {
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+  .skip { position: absolute; inset: .5rem auto auto .5rem; transform: translateY(-200%); z-index: 5; background: var(--ground); padding: .5rem .8rem; }
+  .skip:focus { transform: none; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .chapter-list a, button, select { transition: background-color var(--fast) var(--ease), color var(--fast) var(--ease); }
+  .chapter-list a:hover, button:hover, select:hover { background: var(--surface); color: var(--ivory); }
+  button, select { color: var(--ivory); background: var(--ground); border: 1px solid var(--control); min-block-size: 44px; padding: .45rem .68rem; }
+  button { min-inline-size: 44px; cursor: pointer; }
+  button:disabled { cursor: wait; color: var(--muted); border-color: var(--line); }
+  .primary { color: var(--ground); background: var(--copper); border-color: var(--copper); font-weight: 650; padding-inline: .9rem; }
+  .primary:not([aria-disabled="true"]):hover { background: var(--focus); color: var(--ground); }
+  .primary span { margin-inline-start: .8rem; }
+  fieldset { padding: .8rem 0 0; border: 0; border-block-start: 1px solid var(--line); margin: 0; min-inline-size: 0; display: grid; gap: .6rem; }
+  .range, .tools, .quality { display: flex; align-items: center; gap: .55rem; }
+  .tools, .quality { flex-wrap: wrap; }
+  .range input { min-inline-size: 0; min-block-size: 44px; flex: 1; accent-color: var(--copper); }
+  .quality { color: var(--muted); font-size: .875rem; }
+  .text-action { justify-self: start; border-color: transparent; padding-inline: .2rem; text-decoration: underline; text-underline-offset: .28em; font-size: .875rem; }
+  #status { color: var(--muted); font-size: .82rem; margin: .6rem 0 0; min-block-size: 1.4em; }
+  @media (prefers-reduced-motion: reduce) {
+    .chapter-list a, button, select { transition: none; }
+  }
+}
+
+@layer interaction {
+  .adjust-heading { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .2rem .8rem; }
+  #adjust-value { color: var(--copper); font-size: .82rem; font-variant-numeric: tabular-nums; }
+}
+
+@layer composition {
+  .epilogue { grid-column: 1 / -1; padding-block-start: .3rem; scroll-margin-block-start: 1rem; }
+  .epilogue .overline { margin: 0 0 .65rem; }
+  .chapter-next {
+    display: inline-flex; align-items: center; gap: .65rem; min-block-size: 44px;
+    margin-block-start: .7rem; color: var(--copper); text-underline-offset: .3em;
+  }
+  .chapter-next:hover { color: var(--focus); }
+}
+
+@layer composition {
+  .intro .primary { margin-block-start: 1.15rem; }
+  .reading[data-interactive] > article { grid-column: 1; grid-row: 1; }
+  .reading[data-interactive] > #actions { grid-column: 2; grid-row: 1; }
+  @media (max-width: 840px) {
+    .reading[data-interactive] > #actions { grid-column: 1; grid-row: 1; }
+    .reading[data-interactive] > article { grid-row: auto; }
+  }
+  @media (max-width: 450px) {
+    .intro { padding-block: 1.25rem .65rem; }
+    .colophon { flex-wrap: wrap; gap: 0 .85rem; padding-block-start: .6rem; }
+    .colophon a { white-space: nowrap; }
+  }
+}
+@layer interaction {
+  .primary[aria-disabled='true'] {
+    cursor: wait;
+    background: var(--surface);
+    border-color: var(--control);
+    color: var(--ivory);
+  }
+}
+
